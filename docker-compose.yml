@@ -18,6 +18,28 @@ services:
       interval: 5s
       timeout: 5s
       retries: 5
+  
+  bot:
+    build:
+      context: .
+      dockerfile: Dockerfile.bot
+    container_name: video_bot
+    restart: unless-stopped
+    environment:
+      - BOT_TOKEN=${BOT_TOKEN}
+      - DB_HOST=postgres
+      - DB_PORT=5432
+      - DB_USER=${DB_USER:-postgres}
+      - DB_PASSWORD=${DB_PASSWORD:-postgres}
+      - DB_NAME=${DB_NAME:-vab}
+      - GIGACHAT_CREDENTIALS=${GIGACHAT_CREDENTIALS}
+      - GIGACHAT_SCOPE=${GIGACHAT_SCOPE:-GIGACHAT_API_PERS}
+      - GIGACHAT_VERIFY_SSL_CERTS=${GIGACHAT_VERIFY_SSL_CERTS:-false}
+    depends_on:
+      postgres:
+        condition: service_healthy
+    networks:
+      - bot_network
 
   loader:
     build:
