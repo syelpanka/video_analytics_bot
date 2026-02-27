@@ -42,7 +42,7 @@ async def cmd_stats(message: types.Message):
         conn = await asyncpg.connect(**DB_CONFIG)
         count = await conn.fetchval('SELECT COUNT(*) FROM videos')
         await conn.close()
-        await message.answer(f"📊 Всего видео в базе: {count}")
+        await message.answer(str(count))
     except Exception as e:
         logging.error(f"DB error: {e}")
         await message.answer("❌ Ошибка при обращении к базе данных.")
@@ -71,7 +71,7 @@ async def handle_question(message: types.Message):
         if result is None:
             await message.answer("✅ Запрос выполнен, но результат отсутствует (возможно, ничего не найдено).")
         else:
-            await message.answer(f"📊 Результат: {result}")
+            await message.answer(str(result))
             logging.info("Ответ отправлен")
     except Exception as e:
         logging.error(f"Ошибка выполнения SQL: {e}", exc_info=True)
